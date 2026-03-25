@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Health Monitor Docker</Name>
+  <Repository>ghcr.io/practicemakes/health-monitor-docker:latest</Repository>
+  <Registry>https://github.com/orgs/practicemakes/packages/container/health-monitor-docker</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/practicemakes/health-monitor-docker/issues</Support>
+  <Project>https://github.com/practicemakes/health-monitor-docker</Project>
+  <Overview>Monitors Plex server health with heartbeat pings, speedtest scheduling, and WebSocket real-time updates. Reports to a Spring Boot backend dashboard.</Overview>
+  <Category>Tools: MediaServer:Management</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/practicemakes/unraid-docker-templates/main/health-monitor-docker.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/practicemakes/unraid-docker-templates/main/images/health-monitor-docker.png</Icon>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <DonateText/>
+  <DonateLink/>
+  <DonateImg/>
+  <Description>Monitors Plex server health with heartbeat pings, speedtest scheduling, and WebSocket real-time updates. Reports to a Spring Boot backend dashboard.</Description>
+  <Config Name="Backend URL" Target="BACKEND_URL" Default="" Mode="" Description="URL of the Spring Boot backend dashboard (e.g. https://your-backend.example.com)" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="API Key" Target="API_KEY" Default="" Mode="" Description="API key for authenticating with the backend" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Server ID" Target="SERVER_ID" Default="unraid-plex" Mode="" Description="Unique identifier for this server instance" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Timezone" Target="TZ" Default="America/New_York" Mode="" Description="Container timezone (e.g. America/New_York)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Logs" Target="/app/logs" Default="/mnt/user/appdata/health-monitor-docker/logs" Mode="rw" Description="Application log files" Type="Path" Display="always" Required="false" Mask="false"/>
+</Container>
